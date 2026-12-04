@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Bookmark, Heart, MessageCircle, Repeat2, Share } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { PROFILE, QUOTE } from '../data'
 
 const LIKE_KEY = 'med-tweet-like'
 const BASE_LIKES = 24
 
-export default function Tweet() {
+export default function Tweet({ profile, quote }) {
   const [liked, setLiked] = useState(true)
 
   useEffect(() => {
@@ -36,11 +35,11 @@ export default function Tweet() {
 
   return (
     <article className="card tweet">
-      <a className="tweet-top" href={QUOTE.href} target="_blank" rel="noopener noreferrer">
+      <a className="tweet-top" href={quote.href} target="_blank" rel="noopener noreferrer">
         <img className="tweet-avatar" src="/portrait.png" alt="" />
         <div className="tweet-who">
-          <p className="tweet-name">{PROFILE.name}</p>
-          <p className="tweet-handle">{QUOTE.handle}</p>
+        <p className="tweet-name">{profile.name}</p>
+        <p className="tweet-handle">{quote.handle}</p>
         </div>
         <span className="tweet-x" aria-hidden>
           <svg viewBox="0 0 24 24">
@@ -52,10 +51,10 @@ export default function Tweet() {
         </span>
       </a>
       <blockquote className="tweet-quote">
-        <p>“{QUOTE.text}”</p>
-        {QUOTE.by ? <cite>{QUOTE.by}</cite> : null}
+        <p>“{quote.text}”</p>
+        {quote.by ? <cite>{quote.by}</cite> : null}
       </blockquote>
-      <p className="tweet-time">{QUOTE.time}</p>
+      <p className="tweet-time">{quote.time}</p>
       <div className="tweet-actions">
         <span className="tweet-action" aria-hidden>
           <MessageCircle size={16} strokeWidth={2} />

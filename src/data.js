@@ -132,3 +132,209 @@ export const APPS = [
       'Bunly is a panic companion, a purple cat who stays close through the wave. Hit SOS when it hits, ask for help, or catch it early together. Insights show how the week felt, whether you stayed with a wave, and a month heatmap of check-ins. Breathe with a press-and-hold circle: in on hold, a long out on release. Walk a daily path on Journey, keep Bunly on the Home Screen with widgets, and collect a face for today. 🩵',
   },
 ]
+
+export const MOBILE_LOGOS = [
+  { id: 'flutter', name: 'Flutter', src: '/logos/flutter.svg', color: '#02569B' },
+  { id: 'dart', name: 'Dart', src: '/logos/dart.svg', color: '#0175C2' },
+  { id: 'xcode', name: 'Xcode', src: '/logos/xcode.svg', color: '#147EFB' },
+  { id: 'apple', name: 'Apple', src: '/logos/apple.svg', color: '#111111', invert: true },
+  { id: 'firebase', name: 'Firebase', src: '/logos/firebase.svg', color: '#FFA000' },
+  { id: 'supabase', name: 'Supabase', src: '/logos/supabase.svg', color: '#3ECF8E' },
+  { id: 'cursor', name: 'Cursor', src: '/logos/cursor.svg', color: '#111111', invert: true },
+  { id: 'swift', name: 'Swift', src: '/logos/swift.svg', color: '#F05138' },
+]
+
+export const MOBILE_BUILD = {
+  lead: 'Flutter, Dart, Swift, Node.js. Apps on the App Store.',
+  process:
+    'I ship iOS apps in Flutter. GetX or BLoC for state. Swift and SwiftUI when the product is iOS-first. Node.js on Google Cloud. Firebase. Figma, then a real iPhone. Git and GitHub to the App Store.',
+  stack: [
+    { id: 'ios', name: 'iOS', src: '/logos/apple.svg', invert: true },
+    { id: 'flutter', name: 'Flutter', src: '/logos/flutter.svg' },
+    { id: 'dart', name: 'Dart', src: '/logos/dart.svg' },
+    { id: 'swift', name: 'Swift', src: '/logos/swift.svg' },
+    { id: 'getx', name: 'GetX', src: '/logos/getx.svg' },
+    { id: 'bloc', name: 'BLoC', src: '/logos/bloc.svg' },
+    { id: 'nodejs', name: 'Node.js', src: '/logos/nodejs.svg' },
+    { id: 'firebase', name: 'Firebase', src: '/logos/firebase.svg' },
+    { id: 'googlecloud', name: 'Google Cloud', src: '/logos/googlecloud.svg' },
+    { id: 'git', name: 'Git', src: '/logos/git.svg' },
+    { id: 'github', name: 'GitHub', src: '/logos/github.svg', invert: true },
+    { id: 'figma', name: 'Figma', src: '/logos/figma.svg' },
+    { id: 'cursor', name: 'Cursor', src: '/logos/cursor.svg', invert: true },
+  ],
+}
+
+export const FULLSTACK_PROFILE = {
+  ...PROFILE,
+  bio: "I'm Mohamed Amakrane, a full-stack software engineer building useful products from interface to API. I work across React, Vue, Next.js, Node.js, and TypeScript, with a strong eye for product details and shipped software.",
+}
+
+export const FULLSTACK_LOGOS = [
+  { id: 'react', name: 'React', src: '/logos/react.svg', color: '#61DAFB' },
+  { id: 'vue', name: 'Vue', src: '/logos/vue.svg', color: '#42B883' },
+  { id: 'nextjs', name: 'Next.js', src: '/logos/nextjs.svg', color: '#111111', invert: true },
+  { id: 'typescript', name: 'TypeScript', src: '/logos/typescript.svg', color: '#3178C6' },
+  { id: 'nodejs', name: 'Node.js', src: '/logos/nodejs.svg', color: '#5FA04E' },
+  { id: 'docker', name: 'Docker', src: '/logos/docker.svg', color: '#2496ED' },
+  { id: 'github', name: 'GitHub', src: '/logos/github.svg', color: '#111111', invert: true },
+  { id: 'figma', name: 'Figma', src: '/logos/figma.svg', color: '#F24E1E' },
+]
+
+export const FULLSTACK_BUILD = {
+  lead: 'React, Vue, Next.js, Node.js, TypeScript. Product-minded full-stack work.',
+  process:
+    'I turn product requirements into clear interfaces, reusable components, and dependable APIs. I use React or Vue for the front end, Next.js when the product benefits from a full-stack web framework, and Node.js with TypeScript for integrations, AI workflows, and production services.',
+  stack: [
+    { id: 'react', name: 'React', src: '/logos/react.svg' },
+    { id: 'vue', name: 'Vue', src: '/logos/vue.svg' },
+    { id: 'nextjs', name: 'Next.js', src: '/logos/nextjs.svg', invert: true },
+    { id: 'typescript', name: 'TypeScript', src: '/logos/typescript.svg' },
+    { id: 'nodejs', name: 'Node.js', src: '/logos/nodejs.svg' },
+    { id: 'rest', name: 'REST APIs', mark: 'API' },
+    { id: 'llm', name: 'LLM APIs', mark: 'AI' },
+    { id: 'docker', name: 'Docker', src: '/logos/docker.svg' },
+    { id: 'aws', name: 'AWS', src: '/logos/aws.svg' },
+    { id: 'git', name: 'Git', src: '/logos/git.svg' },
+    { id: 'github', name: 'GitHub', src: '/logos/github.svg', invert: true },
+    { id: 'figma', name: 'Figma', src: '/logos/figma.svg' },
+  ],
+}
+
+export const FULLSTACK_EXPERIENCE = [
+  {
+    id: 'reborn-fullstack',
+    role: 'Software Engineer',
+    company: 'REBORN Sportstech',
+    type: 'Contract',
+    dates: 'Oct 2026 to now',
+    place: 'Remote, Casablanca',
+    logo: '/experience/reborn.jpg',
+    logoBg: '#000',
+    text: 'Building product features for an AI-enabled sports performance platform, with a focus on clear user journeys and consistent UI/UX.',
+    highlights: ['Product feature delivery', 'AI-enabled workflows', 'UI/UX consistency'],
+    stack: ['Product engineering', 'AI integration', 'UI/UX'],
+  },
+  {
+    id: 'abdc-fullstack',
+    role: 'Software Engineer',
+    company: 'ABDC',
+    type: 'Full-time',
+    dates: 'May 2025 to Oct 2026',
+    place: 'Remote, Dubai',
+    logo: '/experience/abdc.jpg',
+    logoBg: '#111',
+    text: 'Designed and shipped more than 10 production applications, connecting product and design decisions to APIs, AI services, and Node.js/TypeScript backends.',
+    highlights: ['10+ applications shipped', 'REST APIs and third-party SDKs', 'Node.js, TypeScript, and AI services'],
+    stack: ['Node.js', 'TypeScript', 'REST APIs', 'AI APIs'],
+  },
+  {
+    id: 'medyouin-fullstack',
+    role: 'Software Engineer Intern',
+    company: 'Med You In',
+    type: 'Internship',
+    dates: 'Mar 2025 to Apr 2025',
+    place: 'On-site, Meknes',
+    logo: '/experience/medyouin.jpg',
+    logoBg: '#fff',
+    text: 'Built and deployed product features with REST integrations, Firebase services, and real-time data synchronization.',
+    highlights: ['REST integrations', 'Real-time synchronization', 'Production delivery'],
+    stack: ['REST APIs', 'Firebase', 'Real-time systems'],
+  },
+]
+
+export const FULLSTACK_APPS = [
+  {
+    id: 'popskills',
+    name: "Pop'Skills",
+    category: 'Talent platform',
+    tagline: 'Match potential with opportunity.',
+    summary: 'A full-stack platform for candidate matching, soft-skills development, and AI-assisted test generation.',
+    tint: 'linear-gradient(160deg, #ffd6ef 0%, #bc4e9b 48%, #4a164d 100%)',
+    rating: null,
+    year: '2025',
+    surface: 'Web product',
+    stack: ['Node.js', 'TypeScript', 'LLM', 'Matching'],
+    link: 'https://www.popskills.fr/',
+    linkLabel: 'Visit Pop\'Skills',
+    icon: '/apps/popskills-icon.svg',
+    about: "Pop'Skills is a soft-skills and employability platform created by Vox Populi. I worked on the product direction as a full-stack project: matching candidates with opportunities and using LLM workflows to generate useful tests and learning experiences. The public platform focuses on helping talents understand workplace codes and access sustainable professional opportunities.",
+  },
+  {
+    id: 'zabbane',
+    name: 'Zabbane',
+    category: 'Booking platform',
+    tagline: 'A complete service journey, connected.',
+    summary: 'A service-booking product with payments, maps, audio/video communication, and a Node.js backend.',
+    tint: 'linear-gradient(160deg, #305af4 0%, #1435c4 48%, #0a1b68 100%)',
+    rating: null,
+    year: '2025',
+    surface: 'Web-connected product',
+    stack: ['Node.js', 'TypeScript', 'Stripe', 'Google Maps', 'Audio/video'],
+    link: 'https://www.zabbane.com/',
+    linkLabel: 'Visit Zabbane',
+    icon: '/apps/zabbane-icon.svg',
+    about: 'Zabbane is a service-booking product connecting users and providers through a complete digital journey. The project combines a Node.js backend with booking workflows, Stripe payments, Google Maps, and audio/video communication. In this profile I am highlighting the full-stack architecture and service integrations behind the product.',
+  },
+  {
+    id: 'chart-ai-fullstack',
+    name: 'Chart AI Assistant',
+    category: 'AI product',
+    tagline: 'Turn a chart into a clear next step.',
+    summary: 'An AI analysis product with real-time network flows, image input, and a production backend.',
+    tint: 'linear-gradient(160deg, #f5f5f5 0%, #2a2a2a 48%, #0a0a0a 100%)',
+    rating: '5.0',
+    year: '2025',
+    surface: 'Production product',
+    client: 'ABD Corp',
+    stack: ['Node.js', 'LLM APIs', 'REST APIs', 'Error handling'],
+    link: 'https://apps.apple.com/us/app/chart-ai-assistant/id6745137844',
+    linkLabel: 'View shipped product',
+    icon: '/apps/chart-ai-icon.webp',
+    about: 'Chart AI Assistant turns a chart image into a structured analysis of trend, structure, liquidity, and a sample setup. I contributed to the product flow, network communication, AI integration, and error handling needed to make the experience reliable in production.',
+  },
+  {
+    id: 'skinea-fullstack',
+    name: 'Skinea by Claire',
+    category: 'AI product',
+    tagline: 'Understand the formula. Choose clean.',
+    summary: 'A product intelligence experience combining scanning, personalized recommendations, AI, and cloud services.',
+    tint: 'linear-gradient(160deg, #7ec8ff 0%, #1a6dff 48%, #0b2a62 100%)',
+    rating: '5.0',
+    year: '2026',
+    surface: 'Production product',
+    client: 'ABD Corp',
+    stack: ['Node.js', 'AI APIs', 'AWS', 'Data pipelines'],
+    link: 'https://apps.apple.com/us/app/skinea-by-claire/id6754887024',
+    linkLabel: 'View shipped product',
+    icon: '/apps/skinea-icon.webp',
+    about: 'Skinea by Claire helps people understand cosmetic ingredients, assess a formula, and discover cleaner alternatives. I worked across the product flow, backend integrations, AI analysis, and data pipeline concerns required to ship the experience with ABD Corp.',
+  },
+]
+
+export const FULLSTACK_QUOTE = {
+  text: 'Good products are where clear interfaces meet dependable systems.',
+  by: 'Mohamed Amakrane',
+  handle: '@MohamedAmak7',
+  href: 'https://x.com/MohamedAmak7',
+  time: '2:14 PM · Aug 28, 2026',
+}
+
+export const PORTFOLIOS = {
+  mobile: {
+    profile: PROFILE,
+    experience: EXPERIENCE,
+    projects: APPS,
+    logos: MOBILE_LOGOS,
+    build: MOBILE_BUILD,
+    quote: QUOTE,
+  },
+  fullstack: {
+    profile: FULLSTACK_PROFILE,
+    experience: FULLSTACK_EXPERIENCE,
+    projects: FULLSTACK_APPS,
+    logos: FULLSTACK_LOGOS,
+    build: FULLSTACK_BUILD,
+    quote: FULLSTACK_QUOTE,
+  },
+}

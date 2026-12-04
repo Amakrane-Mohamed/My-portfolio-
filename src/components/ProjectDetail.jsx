@@ -25,7 +25,7 @@ export default function ProjectDetail({ app, onClose }) {
               <div>
                 <h2>{app.name}</h2>
                 <p>
-                  {[app.category, app.platform, app.client, app.rating && `⭐ ${app.rating}`]
+                  {[app.category, app.surface || app.platform, app.client, app.rating && `⭐ ${app.rating}`]
                     .filter(Boolean)
                     .join(' · ')}
                 </p>
@@ -39,9 +39,11 @@ export default function ProjectDetail({ app, onClose }) {
               </div>
             ) : null}
             <p className="sheet-about">{app.about}</p>
-            <a className="store" href={app.store} target="_blank" rel="noopener noreferrer">
-              View on the App Store
-            </a>
+            {(app.link || app.store) ? (
+              <a className="store" href={app.link || app.store} target="_blank" rel="noopener noreferrer">
+                {app.linkLabel || (app.store ? 'View on the App Store' : 'View case study')}
+              </a>
+            ) : null}
             <button type="button" className="close" onClick={onClose}>
               Close
             </button>

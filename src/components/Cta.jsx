@@ -1,9 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { PROFILE } from '../data'
 
 const spring = { type: 'spring', bounce: 0, duration: 0.4 }
 
-export default function Cta({ open, onContact }) {
+export default function Cta({ open, onContact, profile }) {
   const reduced =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -23,7 +22,7 @@ export default function Cta({ open, onContact }) {
             <div className="cta-actions">
               <a
                 className="cta-secondary"
-                href={PROFILE.resume}
+                href={profile.resume}
                 download="Mohamed_Amakrane_Resume.pdf"
               >
                 Résumé

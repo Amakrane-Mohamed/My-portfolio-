@@ -149,11 +149,13 @@ a {
 
 .nav {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 6px 44px;
-  min-height: 52px;
+  gap: 4px;
+  padding: 6px 8px 8px;
+  min-height: 84px;
   position: sticky;
   top: max(10px, env(safe-area-inset-top));
   z-index: 30;
@@ -164,6 +166,15 @@ a {
   box-shadow:
     inset 0 1px 0 var(--nav-inset),
     var(--nav-shadow);
+}
+
+.nav-main {
+  position: relative;
+  width: 100%;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .nav-pills {
@@ -236,6 +247,40 @@ a {
   place-items: center;
   cursor: pointer;
   overflow: hidden;
+}
+
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--tile);
+  border: 1px solid var(--hair);
+}
+
+.mode-switch button {
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-2);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.18s var(--ease);
+}
+
+.mode-switch button.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.mode-switch button:active {
+  transform: scale(0.96);
 }
 
 .theme-toggle:active {
@@ -572,6 +617,20 @@ a {
   transition: transform 0.25s ease;
 }
 
+.logo-mark-text,
+.build-tech-mark-text {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
 .logo-item:hover .logo-mark img {
   transform: scale(1.06);
 }
@@ -650,6 +709,12 @@ a {
   height: 18px;
   object-fit: contain;
   display: block;
+}
+
+.build-tech-mark-text {
+  width: 22px;
+  height: 22px;
+  font-size: 8px;
 }
 
 [data-theme='dark'] .build-tech.logo-invert .build-tech-mark img {
@@ -752,6 +817,28 @@ a {
   line-height: 1.4;
   letter-spacing: -0.01em;
   color: var(--body);
+}
+
+.experience-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-highlights li {
+  color: var(--muted-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.experience-highlights li::before {
+  content: '·';
+  margin-right: 5px;
+  color: var(--text);
 }
 
 .experience-stack {
@@ -1544,8 +1631,8 @@ a {
   }
 
   .nav {
-    padding: 7px 48px;
-    min-height: 58px;
+    padding: 7px 48px 9px;
+    min-height: 90px;
     top: 16px;
   }
 
@@ -1559,6 +1646,12 @@ a {
     height: 40px;
     padding: 0 14px;
     font-size: 15px;
+  }
+
+  .mode-switch button {
+    height: 28px;
+    padding: 0 14px;
+    font-size: 12px;
   }
 
   .intro {
@@ -1913,8 +2006,8 @@ a {
   }
 
   .nav {
-    padding: 5px 36px;
-    min-height: 44px;
+    padding: 5px 6px 7px;
+    min-height: 76px;
   }
 
   .theme-toggle {
@@ -1925,8 +2018,14 @@ a {
 
   .nav-pill {
     font-size: 11.5px;
-    padding: 0 7px;
+    padding: 0 6px;
     height: 32px;
+  }
+
+  .mode-switch button {
+    height: 24px;
+    padding: 0 9px;
+    font-size: 10.5px;
   }
 
   .logos-set {

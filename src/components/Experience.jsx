@@ -1,12 +1,14 @@
-import { EXPERIENCE } from '../data'
-
-export default function Experience() {
+export default function Experience({ experience, mode }) {
   return (
     <section className="card experience" id="experience" aria-label="Experience">
       <h2 className="experience-title">Experience</h2>
-      <p className="experience-lead">REBORN now. ABDC before that. Med You in first.</p>
+      <p className="experience-lead">
+        {mode === 'fullstack'
+          ? 'Product engineering across APIs, AI integrations, and shipped software.'
+          : 'REBORN now. ABDC before that. Med You in first.'}
+      </p>
       <div className="experience-grid">
-        {EXPERIENCE.map((job) => (
+        {experience.map((job) => (
           <article className="experience-item" key={job.id}>
             <img
               className="experience-logo"
@@ -25,6 +27,11 @@ export default function Experience() {
                 <span> · {job.place}</span>
               </p>
               <p className="experience-text">{job.text}</p>
+              {job.highlights?.length ? (
+                <ul className="experience-highlights">
+                  {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                </ul>
+              ) : null}
               {job.stack?.length ? (
                 <div className="experience-stack">
                   {job.stack.map((item) => (

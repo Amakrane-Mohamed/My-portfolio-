@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { FileText } from 'lucide-react'
-import { PROFILE } from '../data'
 import SplitWords from './SplitWords'
 import { gsap } from '../lib/gsap'
 
@@ -29,7 +28,7 @@ const ICONS = {
   ),
 }
 
-export default function Intro({ ready = true }) {
+export default function Intro({ ready = true, profile }) {
   const ref = useRef(null)
 
   useGSAP(
@@ -59,11 +58,11 @@ export default function Intro({ ready = true }) {
   return (
     <section className="card intro" id="info" ref={ref}>
       <div className="intro-top">
-        <img className="portrait" src="/portrait.png" alt={PROFILE.name} />
+        <img className="portrait" src="/portrait.png" alt={profile.name} />
       </div>
-      <SplitWords className="bio" text={PROFILE.bio} delay={0.12} armed={ready} />
+      <SplitWords className="bio" text={profile.bio} delay={0.12} armed={ready} />
       <div className="pills">
-        {PROFILE.links.map((item) => {
+        {profile.links.map((item) => {
           const Icon = ICONS[item.icon]
           return (
             <a

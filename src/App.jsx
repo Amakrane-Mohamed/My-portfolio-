@@ -14,12 +14,20 @@ import ProjectDetail from './components/ProjectDetail'
 import Loader from './components/Loader'
 import { gsap } from './lib/gsap'
 import { applyTheme, readTheme } from './lib/theme'
+import { PORTFOLIOS } from './data'
 
 const SECTIONS = ['info', 'work', 'experience', 'life', 'contact']
 
 export default function App() {
   const [tab, setTab] = useState('info')
   const [app, setApp] = useState(null)
+  const [mode, setMode] = useState(() => {
+    try {
+      return window.localStorage.getItem('med-portfolio-mode') || 'fullstack'
+    } catch {
+      return 'fullstack'
+    }
+  })
   const [theme, setTheme] = useState(() => readTheme())
   const [boot, setBoot] = useState(true)
   const [cover, setCover] = useState(true)
@@ -29,6 +37,7 @@ export default function App() {
   const dockTick = useRef(() => {})
   const endBoot = useCallback(() => setBoot(false), [])
   const endCover = useCallback(() => setCover(false), [])
+  const portfolio = PORTFOLIOS[mode] || PORTFOLIOS.fullstack
 
   useEffect(() => {
     applyTheme(theme)
@@ -128,6 +137,18 @@ export default function App() {
     })
   }
 
+  function onMode(nextMode) {
+    setMode(nextMode)
+    setApp(null)
+    setTab('info')
+    try {
+      window.localStorage.setItem('med-portfolio-mode', nextMode)
+    } catch {
+      /* ignore */
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <div className="shell" ref={root}>
       {cover ? <Loader key="loader" onReveal={endBoot} onDone={endCover} /> : null}
@@ -135,19 +156,21 @@ export default function App() {
         <Nav
           tab={tab}
           onTab={onTab}
+          mode={mode}
+          onMode={onMode}
           theme={theme}
           onTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
         />
-        <Intro ready={!boot} />
-        <Logos />
-        <WorkList onOpen={setApp} />
-        <Experience />
-        <Build />
+        <Intro ready={!boot} profile={portfolio.profile} />
+        <Logos items={portfolio.logos} />
+        <WorkList onOpen={setApp} projects={portfolio.projects} mode={mode} />
+        <Experience experience={portfolio.experience} mode={mode} />
+        <Build content={portfolio.build} />
         <Life ready={!boot} />
-        <Tweet />
-        <FooterCard />
+        <Tweet profile={portfolio.profile} quote={portfolio.quote} />
+        <FooterCard profile={portfolio.profile} />
       </div>
-      <Cta open={dock} onContact={() => onTab('contact')} />
+      <Cta open={dock} onContact={() => onTab('contact')} profile={portfolio.profile} />
       <ProjectDetail app={app} onClose={() => setApp(null)} />
     </div>
   )

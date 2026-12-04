@@ -2,25 +2,14 @@ import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from '../lib/gsap'
 
-const ITEMS = [
-  { id: 'flutter', name: 'Flutter', src: '/logos/flutter.svg', color: '#02569B' },
-  { id: 'dart', name: 'Dart', src: '/logos/dart.svg', color: '#0175C2' },
-  { id: 'xcode', name: 'Xcode', src: '/logos/xcode.svg', color: '#147EFB' },
-  { id: 'apple', name: 'Apple', src: '/logos/apple.svg', color: '#111111', invert: true },
-  { id: 'firebase', name: 'Firebase', src: '/logos/firebase.svg', color: '#FFA000' },
-  { id: 'supabase', name: 'Supabase', src: '/logos/supabase.svg', color: '#3ECF8E' },
-  { id: 'cursor', name: 'Cursor', src: '/logos/cursor.svg', color: '#111111', invert: true },
-  { id: 'swift', name: 'Swift', src: '/logos/swift.svg', color: '#F05138' },
-]
-
-function Set({ hidden }) {
-  const row = ITEMS
+function Set({ hidden, items }) {
+  const row = items
   return (
     <div className="logos-set" aria-hidden={hidden || undefined}>
       {row.map((item, i) => (
         <div className={`logo-item${item.invert ? ' logo-invert' : ''}`} key={`${item.id}-${i}`} style={{ '--brand': item.color }}>
           <span className="logo-mark" aria-hidden>
-            <img src={item.src} alt="" />
+            {item.src ? <img src={item.src} alt="" /> : <span className="logo-mark-text">{item.mark}</span>}
           </span>
           <span className="logo-name">{item.name}</span>
         </div>
@@ -29,7 +18,7 @@ function Set({ hidden }) {
   )
 }
 
-export default function Logos() {
+export default function Logos({ items }) {
   const wrap = useRef(null)
   const track = useRef(null)
 
@@ -63,8 +52,8 @@ export default function Logos() {
     <div className="card logos" aria-label="Tools">
       <div className="logos-marquee" ref={wrap}>
         <div className="logos-track" ref={track}>
-          <Set />
-          <Set hidden />
+          <Set items={items} />
+          <Set items={items} hidden />
         </div>
       </div>
     </div>

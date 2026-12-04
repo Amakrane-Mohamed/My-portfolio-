@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Copy, Phone } from 'lucide-react'
-import { PROFILE } from '../data'
 
 const spring = { type: 'spring', bounce: 0, duration: 0.35 }
 
-export default function FooterCard() {
+export default function FooterCard({ profile }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
@@ -15,7 +14,7 @@ export default function FooterCard() {
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(PROFILE.email)
+      await navigator.clipboard.writeText(profile.email)
     } catch {
       return
     }
@@ -28,7 +27,7 @@ export default function FooterCard() {
     event.preventDefault()
     const subject = encodeURIComponent(`Hello from ${name.trim()}`)
     const body = encodeURIComponent(`${message.trim()}\n\n${name.trim()}\n${email.trim()}`)
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
     setSent(true)
   }
 
@@ -37,19 +36,19 @@ export default function FooterCard() {
       <p className="foot-title">Let's talk</p>
       <p className="foot-lead">A role, a product, or a hello. I read every message.</p>
       <div className="contact-actions">
-        <a className="contact-call" href={`tel:${PROFILE.phone}`}>
+        <a className="contact-call" href={`tel:${profile.phone}`}>
           <span className="contact-action-icon" aria-hidden>
             <Phone size={18} strokeWidth={2.2} />
           </span>
           <span className="contact-action-copy">
             <small>Call</small>
-            {PROFILE.phoneLabel}
+            {profile.phoneLabel}
           </span>
         </a>
         <div className="contact-mail">
           <span className="contact-action-copy">
             <small>Email</small>
-            {PROFILE.email}
+            {profile.email}
           </span>
           <button
             type="button"
