@@ -171,14 +171,14 @@ export const FULLSTACK_PROFILE = {
 }
 
 export const FULLSTACK_LOGOS = [
-  { id: 'react', name: 'React', src: '/logos/react.svg', color: '#61DAFB' },
-  { id: 'vue', name: 'Vue', src: '/logos/vue.svg', color: '#42B883' },
-  { id: 'nextjs', name: 'Next.js', src: '/logos/nextjs.svg', color: '#111111', invert: true },
-  { id: 'typescript', name: 'TypeScript', src: '/logos/typescript.svg', color: '#3178C6' },
-  { id: 'nodejs', name: 'Node.js', src: '/logos/nodejs.svg', color: '#5FA04E' },
-  { id: 'docker', name: 'Docker', src: '/logos/docker.svg', color: '#2496ED' },
-  { id: 'github', name: 'GitHub', src: '/logos/github.svg', color: '#111111', invert: true },
-  { id: 'figma', name: 'Figma', src: '/logos/figma.svg', color: '#F24E1E' },
+  { id: 'react', name: 'React', src: 'https://cdn.simpleicons.org/react/61DAFB' },
+  { id: 'vue', name: 'Vue', src: 'https://cdn.simpleicons.org/vuedotjs/42B883' },
+  { id: 'nextjs', name: 'Next.js', src: 'https://cdn.simpleicons.org/nextdotjs/111111', invert: true },
+  { id: 'typescript', name: 'TypeScript', src: 'https://cdn.simpleicons.org/typescript/3178C6' },
+  { id: 'nodejs', name: 'Node.js', src: 'https://cdn.simpleicons.org/nodedotjs/5FA04E' },
+  { id: 'docker', name: 'Docker', src: 'https://cdn.simpleicons.org/docker/2496ED' },
+  { id: 'github', name: 'GitHub', src: 'https://cdn.simpleicons.org/github/111111', invert: true },
+  { id: 'figma', name: 'Figma', src: 'https://cdn.simpleicons.org/figma/F24E1E' },
 ]
 
 export const FULLSTACK_BUILD = {
@@ -186,18 +186,18 @@ export const FULLSTACK_BUILD = {
   process:
     'I turn product requirements into clear interfaces, reusable components, and dependable APIs. I use React or Vue for the front end, Next.js when the product benefits from a full-stack web framework, and Node.js with TypeScript for integrations, AI workflows, and production services.',
   stack: [
-    { id: 'react', name: 'React', src: '/logos/react.svg' },
-    { id: 'vue', name: 'Vue', src: '/logos/vue.svg' },
-    { id: 'nextjs', name: 'Next.js', src: '/logos/nextjs.svg', invert: true },
-    { id: 'typescript', name: 'TypeScript', src: '/logos/typescript.svg' },
-    { id: 'nodejs', name: 'Node.js', src: '/logos/nodejs.svg' },
-    { id: 'rest', name: 'REST APIs', mark: 'API' },
-    { id: 'llm', name: 'LLM APIs', mark: 'AI' },
-    { id: 'docker', name: 'Docker', src: '/logos/docker.svg' },
-    { id: 'aws', name: 'AWS', src: '/logos/aws.svg' },
+    { id: 'react', name: 'React', src: 'https://cdn.simpleicons.org/react/61DAFB' },
+    { id: 'vue', name: 'Vue', src: 'https://cdn.simpleicons.org/vuedotjs/42B883' },
+    { id: 'nextjs', name: 'Next.js', src: 'https://cdn.simpleicons.org/nextdotjs/111111', invert: true },
+    { id: 'typescript', name: 'TypeScript', src: 'https://cdn.simpleicons.org/typescript/3178C6' },
+    { id: 'nodejs', name: 'Node.js', src: 'https://cdn.simpleicons.org/nodedotjs/5FA04E' },
+    { id: 'rest', name: 'REST APIs', src: 'https://cdn.simpleicons.org/postman/FF6C37' },
+    { id: 'llm', name: 'LLM APIs', src: 'https://cdn.simpleicons.org/openai/412991' },
+    { id: 'docker', name: 'Docker', src: 'https://cdn.simpleicons.org/docker/2496ED' },
+    { id: 'aws', name: 'AWS', src: 'https://cdn.simpleicons.org/amazonaws/FF9900' },
     { id: 'git', name: 'Git', src: '/logos/git.svg' },
-    { id: 'github', name: 'GitHub', src: '/logos/github.svg', invert: true },
-    { id: 'figma', name: 'Figma', src: '/logos/figma.svg' },
+    { id: 'github', name: 'GitHub', src: 'https://cdn.simpleicons.org/github/111111', invert: true },
+    { id: 'figma', name: 'Figma', src: 'https://cdn.simpleicons.org/figma/F24E1E' },
   ],
 }
 
@@ -257,7 +257,7 @@ export const FULLSTACK_APPS = [
     stack: ['Node.js', 'TypeScript', 'LLM', 'Matching'],
     link: 'https://www.popskills.fr/',
     linkLabel: 'Visit Pop\'Skills',
-    icon: '/apps/popskills-icon.svg',
+    icon: '/apps/popskills-logo.png',
     about: "Pop'Skills is a soft-skills and employability platform created by Vox Populi. I worked on the product direction as a full-stack project: matching candidates with opportunities and using LLM workflows to generate useful tests and learning experiences. The public platform focuses on helping talents understand workplace codes and access sustainable professional opportunities.",
   },
   {
@@ -273,7 +273,8 @@ export const FULLSTACK_APPS = [
     stack: ['Node.js', 'TypeScript', 'Stripe', 'Google Maps', 'Audio/video'],
     link: 'https://www.zabbane.com/',
     linkLabel: 'Visit Zabbane',
-    icon: '/apps/zabbane-icon.svg',
+    icon: '/apps/zabbane-icon.png',
+    media: '/apps/zabbane-screen.png',
     about: 'Zabbane is a service-booking product connecting users and providers through a complete digital journey. The project combines a Node.js backend with booking workflows, Stripe payments, Google Maps, and audio/video communication. In this profile I am highlighting the full-stack architecture and service integrations behind the product.',
   },
   {

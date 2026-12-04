@@ -8,7 +8,7 @@ export default function Build({ content }) {
         {content.stack.map((item) => (
           <span className={`build-tech${item.invert ? ' logo-invert' : ''}`} key={item.id}>
             <span className="build-tech-mark" aria-hidden>
-              {item.src ? <img src={item.src} alt="" /> : <span className="build-tech-mark-text">{item.mark}</span>}
+              <img src={item.src} alt="" />
             </span>
             {item.name}
           </span>

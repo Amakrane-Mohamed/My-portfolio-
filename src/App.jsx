@@ -24,20 +24,16 @@ function modeFromPathname(pathname) {
   return null
 }
 
-function readSavedMode() {
+function readModeFromLocation() {
   const pathMode = modeFromPathname(window.location.pathname)
   if (pathMode) return pathMode
-  try {
-    return window.localStorage.getItem('med-portfolio-mode') || 'fullstack'
-  } catch {
-    return 'fullstack'
-  }
+  return 'fullstack'
 }
 
 export default function App() {
   const [tab, setTab] = useState('info')
   const [app, setApp] = useState(null)
-  const [mode, setMode] = useState(readSavedMode)
+  const [mode, setMode] = useState(readModeFromLocation)
   const [theme, setTheme] = useState(() => readTheme())
   const [boot, setBoot] = useState(true)
   const [cover, setCover] = useState(true)
@@ -54,7 +50,7 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    const onPopState = () => setMode(readSavedMode())
+    const onPopState = () => setMode(readModeFromLocation())
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
@@ -153,22 +149,6 @@ export default function App() {
     })
   }
 
-  function onMode(nextMode) {
-    setMode(nextMode)
-    setApp(null)
-    setTab('info')
-    const nextPath = nextMode === 'mobile' ? '/mobile' : '/fullstack'
-    if (window.location.pathname !== nextPath) {
-      window.history.pushState({}, '', nextPath)
-    }
-    try {
-      window.localStorage.setItem('med-portfolio-mode', nextMode)
-    } catch {
-      /* ignore */
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   return (
     <div className="shell" ref={root}>
       {cover ? <Loader key="loader" onReveal={endBoot} onDone={endCover} /> : null}
@@ -176,8 +156,6 @@ export default function App() {
         <Nav
           tab={tab}
           onTab={onTab}
-          mode={mode}
-          onMode={onMode}
           theme={theme}
           onTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
         />

@@ -9,7 +9,7 @@ function Set({ hidden, items }) {
       {row.map((item, i) => (
         <div className={`logo-item${item.invert ? ' logo-invert' : ''}`} key={`${item.id}-${i}`} style={{ '--brand': item.color }}>
           <span className="logo-mark" aria-hidden>
-            {item.src ? <img src={item.src} alt="" /> : <span className="logo-mark-text">{item.mark}</span>}
+            <img src={item.src} alt="" />
           </span>
           <span className="logo-name">{item.name}</span>
         </div>

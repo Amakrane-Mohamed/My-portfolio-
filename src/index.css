@@ -153,9 +153,9 @@ a {
   align-items: center;
   justify-content: center;
   position: relative;
-  gap: 4px;
-  padding: 6px 8px 8px;
-  min-height: 84px;
+  gap: 0;
+  padding: 6px 8px;
+  min-height: 52px;
   position: sticky;
   top: max(10px, env(safe-area-inset-top));
   z-index: 30;
@@ -247,40 +247,6 @@ a {
   place-items: center;
   cursor: pointer;
   overflow: hidden;
-}
-
-.mode-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--tile);
-  border: 1px solid var(--hair);
-}
-
-.mode-switch button {
-  height: 26px;
-  padding: 0 11px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted-2);
-  font: inherit;
-  font-size: 11.5px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  cursor: pointer;
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.18s var(--ease);
-}
-
-.mode-switch button.active {
-  background: var(--accent);
-  color: var(--accent-fg);
-}
-
-.mode-switch button:active {
-  transform: scale(0.96);
 }
 
 .theme-toggle:active {
@@ -617,20 +583,6 @@ a {
   transition: transform 0.25s ease;
 }
 
-.logo-mark-text,
-.build-tech-mark-text {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--accent-fg);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: -0.06em;
-}
-
 .logo-item:hover .logo-mark img {
   transform: scale(1.06);
 }
@@ -709,12 +661,6 @@ a {
   height: 18px;
   object-fit: contain;
   display: block;
-}
-
-.build-tech-mark-text {
-  width: 22px;
-  height: 22px;
-  font-size: 8px;
 }
 
 [data-theme='dark'] .build-tech.logo-invert .build-tech-mark img {
@@ -893,6 +839,7 @@ a {
 }
 
 .project {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -904,6 +851,38 @@ a {
   padding: 10px 12px 10px 10px;
   cursor: pointer;
   transition: transform 0.22s var(--ease), background-color 0.22s var(--ease);
+}
+
+.project-media {
+  width: 74px;
+  height: 86px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #dce6ff;
+}
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.project-open {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--chip-on-tile);
+  color: var(--muted-2);
 }
 
 .project:hover {
@@ -1585,6 +1564,17 @@ a {
     border-radius: 24px;
   }
 
+  .project-media {
+    width: 100%;
+    height: 150px;
+    border-radius: 22px;
+  }
+
+  .project-open {
+    top: 18px;
+    right: 18px;
+  }
+
   .thumb {
     width: 108px;
     height: 108px;
@@ -1631,8 +1621,8 @@ a {
   }
 
   .nav {
-    padding: 7px 48px 9px;
-    min-height: 90px;
+    padding: 7px 48px;
+    min-height: 58px;
     top: 16px;
   }
 
@@ -1648,11 +1638,6 @@ a {
     font-size: 15px;
   }
 
-  .mode-switch button {
-    height: 28px;
-    padding: 0 14px;
-    font-size: 12px;
-  }
 
   .intro {
     padding: 36px 40px 40px;
@@ -2006,8 +1991,8 @@ a {
   }
 
   .nav {
-    padding: 5px 6px 7px;
-    min-height: 76px;
+    padding: 5px 36px;
+    min-height: 44px;
   }
 
   .theme-toggle {
@@ -2022,11 +2007,6 @@ a {
     height: 32px;
   }
 
-  .mode-switch button {
-    height: 24px;
-    padding: 0 9px;
-    font-size: 10.5px;
-  }
 
   .logos-set {
     gap: 28px;
