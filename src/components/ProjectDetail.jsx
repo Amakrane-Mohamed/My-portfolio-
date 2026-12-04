@@ -38,6 +38,11 @@ export default function ProjectDetail({ app, onClose }) {
                 ))}
               </div>
             ) : null}
+            {Array.isArray(app.media) ? (
+              <div className="sheet-gallery">
+                {app.media.map((image) => <img key={image} src={image} alt="" />)}
+              </div>
+            ) : null}
             <p className="sheet-about">{app.about}</p>
             {(app.link || app.store) ? (
               <a className="store" href={app.link || app.store} target="_blank" rel="noopener noreferrer">

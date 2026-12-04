@@ -167,7 +167,7 @@ export const MOBILE_BUILD = {
 
 export const FULLSTACK_PROFILE = {
   ...PROFILE,
-  bio: "I'm Mohamed Amakrane, a full-stack software engineer building useful products from interface to API. I work across React, Vue, Next.js, Node.js, and TypeScript, with a strong eye for product details and shipped software.",
+  bio: "I'm Mohamed Amakrane, a Moroccan 🇲🇦 full-stack software engineer building useful products from interface to API. I work across React, Vue, Next.js, Node.js, and TypeScript, and the USA 🇺🇸 is a big source of inspiration for the products and software I want to build.",
 }
 
 export const FULLSTACK_LOGOS = [
@@ -192,7 +192,6 @@ export const FULLSTACK_BUILD = {
     { id: 'typescript', name: 'TypeScript', src: 'https://cdn.simpleicons.org/typescript/3178C6' },
     { id: 'nodejs', name: 'Node.js', src: 'https://cdn.simpleicons.org/nodedotjs/5FA04E' },
     { id: 'rest', name: 'REST APIs', src: 'https://cdn.simpleicons.org/postman/FF6C37' },
-    { id: 'llm', name: 'LLM APIs', src: 'https://cdn.simpleicons.org/openai/412991' },
     { id: 'docker', name: 'Docker', src: 'https://cdn.simpleicons.org/docker/2496ED' },
     { id: 'aws', name: 'AWS', src: 'https://cdn.simpleicons.org/amazonaws/FF9900' },
     { id: 'git', name: 'Git', src: '/logos/git.svg' },
@@ -274,7 +273,12 @@ export const FULLSTACK_APPS = [
     link: 'https://www.zabbane.com/',
     linkLabel: 'Visit Zabbane',
     icon: '/apps/zabbane-icon.png',
-    media: '/apps/zabbane-screen.png',
+    featured: true,
+    media: [
+      '/apps/zabbane-browse.png',
+      '/apps/zabbane-call.png',
+      '/apps/zabbane-booking.png',
+    ],
     about: 'Zabbane is a service-booking product connecting users and providers through a complete digital journey. The project combines a Node.js backend with booking workflows, Stripe payments, Google Maps, and audio/video communication. In this profile I am highlighting the full-stack architecture and service integrations behind the product.',
   },
   {

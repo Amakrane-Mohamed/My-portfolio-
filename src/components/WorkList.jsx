@@ -13,18 +13,25 @@ export default function WorkList({ onOpen, projects, mode }) {
         {projects.map((app) => {
           const meta = [app.surface || app.platform, app.year, app.client].filter(Boolean).join(' · ')
           return (
-            <button key={app.id} type="button" className="project" onClick={() => onOpen(app)}>
-              <img className="thumb thumb-icon" src={app.icon} alt="" />
-              {app.media ? (
+            <button key={app.id} type="button" className={`project${app.featured ? ' project-featured' : ''}`} onClick={() => onOpen(app)}>
+              {Array.isArray(app.media) ? (
+                <span className="project-gallery" aria-hidden>
+                  {app.media.map((image) => <img key={image} src={image} alt="" />)}
+                </span>
+              ) : null}
+              <span className="project-topline">
+                <img className="thumb thumb-icon" src={app.icon} alt="" />
+                <span className="project-copy">
+                  <h3>{app.name}</h3>
+                  {meta ? <p className="project-meta">{meta}</p> : null}
+                  <p>{app.summary}</p>
+                </span>
+              </span>
+              {app.media && !Array.isArray(app.media) ? (
                 <span className="project-media" aria-hidden>
                   <img src={app.media} alt="" />
                 </span>
               ) : null}
-              <div className="project-copy">
-                <h3>{app.name}</h3>
-                {meta ? <p className="project-meta">{meta}</p> : null}
-                <p>{app.summary}</p>
-              </div>
               <span className="project-open" aria-hidden>
                 <MousePointerClick size={16} strokeWidth={2.2} />
               </span>
