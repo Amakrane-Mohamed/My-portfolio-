@@ -18,16 +18,26 @@ import { PORTFOLIOS } from './data'
 
 const SECTIONS = ['info', 'work', 'experience', 'life', 'contact']
 
+function modeFromPathname(pathname) {
+  if (pathname === '/mobile' || pathname.startsWith('/mobile/')) return 'mobile'
+  if (pathname === '/fullstack' || pathname.startsWith('/fullstack/')) return 'fullstack'
+  return null
+}
+
+function readSavedMode() {
+  const pathMode = modeFromPathname(window.location.pathname)
+  if (pathMode) return pathMode
+  try {
+    return window.localStorage.getItem('med-portfolio-mode') || 'fullstack'
+  } catch {
+    return 'fullstack'
+  }
+}
+
 export default function App() {
   const [tab, setTab] = useState('info')
   const [app, setApp] = useState(null)
-  const [mode, setMode] = useState(() => {
-    try {
-      return window.localStorage.getItem('med-portfolio-mode') || 'fullstack'
-    } catch {
-      return 'fullstack'
-    }
-  })
+  const [mode, setMode] = useState(readSavedMode)
   const [theme, setTheme] = useState(() => readTheme())
   const [boot, setBoot] = useState(true)
   const [cover, setCover] = useState(true)
@@ -42,6 +52,12 @@ export default function App() {
   useEffect(() => {
     applyTheme(theme)
   }, [theme])
+
+  useEffect(() => {
+    const onPopState = () => setMode(readSavedMode())
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
 
   useEffect(() => {
     const nodes = SECTIONS.map((id) => document.getElementById(id)).filter(Boolean)
@@ -141,6 +157,10 @@ export default function App() {
     setMode(nextMode)
     setApp(null)
     setTab('info')
+    const nextPath = nextMode === 'mobile' ? '/mobile' : '/fullstack'
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath)
+    }
     try {
       window.localStorage.setItem('med-portfolio-mode', nextMode)
     } catch {

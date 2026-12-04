@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/fullstack", "destination": "/" },
+    { "source": "/fullstack/", "destination": "/" },
+    { "source": "/mobile", "destination": "/" },
+    { "source": "/mobile/", "destination": "/" }
+  ]
+}
