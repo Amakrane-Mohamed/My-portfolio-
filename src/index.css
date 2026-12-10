@@ -90,17 +90,6 @@ body {
   color: var(--accent-fg);
 }
 
-body.is-booting {
-  overflow: hidden;
-  overscroll-behavior: none;
-  touch-action: none;
-}
-
-html.is-booting {
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
 button,
 a {
   font-family: inherit;
@@ -267,12 +256,25 @@ a {
   margin-bottom: 18px;
 }
 
-.portrait {
+.portrait-frame {
+  position: relative;
   width: 92px;
   height: 92px;
-  object-fit: cover;
-  object-position: center 12%;
+  overflow: hidden;
   border-radius: 18px;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.portrait {
+  position: absolute;
+  left: -23.5%;
+  top: -19%;
+  width: 150%;
+  height: 150%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -583,11 +585,20 @@ a {
   transition: transform 0.25s ease;
 }
 
-.logo-item:hover .logo-mark img {
+.logo-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.logo-item:hover .logo-mark img,
+.logo-item:hover .logo-mark svg {
   transform: scale(1.06);
 }
 
-[data-theme='dark'] .logo-invert .logo-mark img {
+[data-theme='dark'] .logo-invert .logo-mark img,
+[data-theme='dark'] .logo-invert .logo-mark svg {
   filter: invert(1);
 }
 
@@ -663,7 +674,14 @@ a {
   display: block;
 }
 
-[data-theme='dark'] .build-tech.logo-invert .build-tech-mark img {
+.build-tech-mark svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+[data-theme='dark'] .build-tech.logo-invert .build-tech-mark img,
+[data-theme='dark'] .build-tech.logo-invert .build-tech-mark svg {
   filter: invert(1);
 }
 
@@ -981,6 +999,83 @@ a {
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--muted-2);
+}
+
+.project-tech {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  flex-wrap: nowrap;
+  gap: 10px 16px;
+  padding: 0 8px 6px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+
+.project-tech::-webkit-scrollbar {
+  display: none;
+}
+
+.project-tech-item {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  color: var(--muted-2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.project-tech-item img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+
+.project-tech-item img[src*="google-cloud-color"] {
+  width: 50px;
+  height: 50px;
+  margin: -12px;
+}
+
+@media (max-width: 719px) {
+  .project-tech {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 8px 8px;
+  }
+
+  .project-tech-item {
+    gap: 0;
+  }
+
+  .project-tech-item > span {
+    display: none;
+  }
+
+  .project-tech-item img,
+  .project-tech-item svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+  }
+
+  .project-tech-item img[src*="google-cloud-color"] {
+    width: 26px;
+    height: 26px;
+    margin: -4px;
+    flex-basis: 26px;
+  }
 }
 
 .cta-dock {
@@ -1721,7 +1816,7 @@ a {
     font-size: 19px;
   }
 
-  .portrait {
+  .portrait-frame {
     width: 140px;
     height: 140px;
     border-radius: 24px;
@@ -2007,7 +2102,7 @@ a {
     padding: 42px 48px 46px;
   }
 
-  .portrait {
+  .portrait-frame {
     width: 160px;
     height: 160px;
   }
@@ -2043,7 +2138,7 @@ a {
     font-size: 18px;
   }
 
-  .portrait {
+  .portrait-frame {
     width: 78px;
     height: 78px;
   }
@@ -2082,41 +2177,6 @@ a {
   .logo-name {
     font-size: 13.5px;
   }
-}
-
-.loader {
-  position: fixed;
-  inset: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: auto;
-  height: auto;
-  min-width: 100%;
-  min-height: 100%;
-  min-height: 100svh;
-  min-height: -webkit-fill-available;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  padding: 0;
-  border-radius: 0;
-  background: #fff;
-  color: #111;
-  overflow: hidden;
-  will-change: opacity;
-}
-
-.loader-count {
-  margin: 0;
-  font-size: clamp(72px, 22vw, 160px);
-  font-weight: 600;
-  letter-spacing: -0.06em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  user-select: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

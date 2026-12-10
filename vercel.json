@@ -1,8 +1,8 @@
 {
-  "rewrites": [
-    { "source": "/fullstack", "destination": "/" },
-    { "source": "/fullstack/", "destination": "/" },
-    { "source": "/mobile", "destination": "/" },
-    { "source": "/mobile/", "destination": "/" }
+  "redirects": [
+    { "source": "/fullstack", "destination": "/", "permanent": true },
+    { "source": "/fullstack/:path*", "destination": "/", "permanent": true },
+    { "source": "/mobile", "destination": "/", "permanent": true },
+    { "source": "/mobile/:path*", "destination": "/", "permanent": true }
   ]
 }

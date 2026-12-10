@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from '../lib/gsap'
+import TechMark from './TechMark'
 
 function Set({ hidden, items }) {
   const row = items
@@ -9,7 +10,7 @@ function Set({ hidden, items }) {
       {row.map((item, i) => (
         <div className={`logo-item${item.invert ? ' logo-invert' : ''}`} key={`${item.id}-${i}`} style={{ '--brand': item.color }}>
           <span className="logo-mark" aria-hidden>
-            <img src={item.src} alt="" />
+            <TechMark id={item.id} src={item.src} color={item.color} size={22} />
           </span>
           <span className="logo-name">{item.name}</span>
         </div>

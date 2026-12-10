@@ -1,3 +1,5 @@
+import TechMark from './TechMark'
+
 export default function Build({ content }) {
   return (
     <section className="card build" aria-label="Stack">
@@ -8,7 +10,7 @@ export default function Build({ content }) {
         {content.stack.map((item) => (
           <span className={`build-tech${item.invert ? ' logo-invert' : ''}`} key={item.id}>
             <span className="build-tech-mark" aria-hidden>
-              <img src={item.src} alt="" />
+              <TechMark {...item} size={20} />
             </span>
             {item.name}
           </span>

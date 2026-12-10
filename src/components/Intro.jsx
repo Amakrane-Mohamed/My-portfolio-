@@ -58,7 +58,9 @@ export default function Intro({ ready = true, profile }) {
   return (
     <section className="card intro" id="info" ref={ref}>
       <div className="intro-top">
-        <img className="portrait" src="/portrait.png" alt={profile.name} />
+        <span className="portrait-frame">
+          <img className="portrait" src="/portrait.png" alt={profile.name} />
+        </span>
       </div>
       <SplitWords className="bio" text={profile.bio} delay={0.12} armed={ready} />
       <div className="pills">

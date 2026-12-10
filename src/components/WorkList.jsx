@@ -1,13 +1,12 @@
 import { MousePointerClick } from 'lucide-react'
+import TechMark from './TechMark'
 
-export default function WorkList({ onOpen, projects, mode }) {
+export default function WorkList({ onOpen, projects }) {
   return (
     <section className="card work" id="work">
       <h2 className="work-title">Work</h2>
       <p className="work-lead">
-        {mode === 'fullstack'
-          ? 'Full-stack products, AI workflows, and production integrations.'
-          : 'Four apps live on the App Store.'}
+        Mobile apps built for everyday life.
       </p>
       <div className="work-grid">
         {projects.map((app) => {
@@ -27,6 +26,16 @@ export default function WorkList({ onOpen, projects, mode }) {
                   <p>{app.summary}</p>
                 </span>
               </span>
+              {app.technologies?.length ? (
+                <span className="project-tech" aria-label="Technologies used">
+                  {app.technologies.map((item) => (
+                    <span className="project-tech-item" key={item.id} title={item.name}>
+                      <TechMark {...item} size={26} />
+                      <span>{item.name}</span>
+                    </span>
+                  ))}
+                </span>
+              ) : null}
               {app.media && !Array.isArray(app.media) ? (
                 <span className="project-media" aria-hidden>
                   <img src={app.media} alt="" />

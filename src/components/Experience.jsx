@@ -1,11 +1,9 @@
-export default function Experience({ experience, mode }) {
+export default function Experience({ experience }) {
   return (
     <section className="card experience" id="experience" aria-label="Experience">
       <h2 className="experience-title">Experience</h2>
       <p className="experience-lead">
-        {mode === 'fullstack'
-          ? 'Product engineering across APIs, AI integrations, and shipped software.'
-          : 'REBORN now. ABDC before that. Med You in first.'}
+        REBORN now. ABDC before that. Med You in first.
       </p>
       <div className="experience-grid">
         {experience.map((job) => (

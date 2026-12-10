@@ -4,8 +4,8 @@ import { gsap } from '../lib/gsap'
 
 const SHOTS = [
   { src: '/life/water.jpg', alt: 'Waterfront architecture', pos: 'center 38%', className: 'life-hero' },
-  { src: '/life/studio.jpg', alt: 'Night desk, Xcode open', pos: 'center 32%' },
-  { src: '/life/friends.jpg', alt: 'Out with friends', pos: 'center center' },
+  { src: '/life/studio.jpg', alt: 'Night desk with code open', pos: 'center 32%' },
+  { src: '/life/friends.jpg', alt: 'Modern buildings and gardens in Morocco', pos: 'center bottom' },
 ]
 
 export default function Life({ ready = true }) {
@@ -37,7 +37,7 @@ export default function Life({ ready = true }) {
 
   return (
     <section className="card life" id="life" ref={ref} aria-label="Life">
-      <p className="life-copy">Friends. Life. Coding. Building, and enjoying the spots.</p>
+      <p className="life-copy">Morocco 🇲🇦. Friends. Life. Exploring new places and enjoying the little moments.</p>
       <div className="life-grid">
         {SHOTS.map((shot) => (
           <div key={shot.src} className={`life-shot${shot.className ? ` ${shot.className}` : ''}`}>

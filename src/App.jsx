@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import Nav from './components/Nav'
 import Intro from './components/Intro'
@@ -11,49 +11,25 @@ import Experience from './components/Experience'
 import WorkList from './components/WorkList'
 import FooterCard from './components/FooterCard'
 import ProjectDetail from './components/ProjectDetail'
-import Loader from './components/Loader'
 import { gsap } from './lib/gsap'
 import { applyTheme, readTheme } from './lib/theme'
-import { PORTFOLIOS } from './data'
+import { MOBILE_PORTFOLIO } from './data'
 
 const SECTIONS = ['info', 'work', 'experience', 'life', 'contact']
-
-function modeFromPathname(pathname) {
-  if (pathname === '/mobile' || pathname.startsWith('/mobile/')) return 'mobile'
-  if (pathname === '/fullstack' || pathname.startsWith('/fullstack/')) return 'fullstack'
-  return null
-}
-
-function readModeFromLocation() {
-  const pathMode = modeFromPathname(window.location.pathname)
-  if (pathMode) return pathMode
-  return 'fullstack'
-}
 
 export default function App() {
   const [tab, setTab] = useState('info')
   const [app, setApp] = useState(null)
-  const [mode, setMode] = useState(readModeFromLocation)
   const [theme, setTheme] = useState(() => readTheme())
-  const [boot, setBoot] = useState(true)
-  const [cover, setCover] = useState(true)
   const [dock, setDock] = useState(false)
   const root = useRef(null)
   const lock = useRef(false)
   const dockTick = useRef(() => {})
-  const endBoot = useCallback(() => setBoot(false), [])
-  const endCover = useCallback(() => setCover(false), [])
-  const portfolio = PORTFOLIOS[mode] || PORTFOLIOS.fullstack
+  const portfolio = MOBILE_PORTFOLIO
 
   useEffect(() => {
     applyTheme(theme)
   }, [theme])
-
-  useEffect(() => {
-    const onPopState = () => setMode(readModeFromLocation())
-    window.addEventListener('popstate', onPopState)
-    return () => window.removeEventListener('popstate', onPopState)
-  }, [])
 
   useEffect(() => {
     const nodes = SECTIONS.map((id) => document.getElementById(id)).filter(Boolean)
@@ -75,7 +51,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (boot || cover || app) {
+    if (app) {
       setDock(false)
       return
     }
@@ -100,15 +76,11 @@ export default function App() {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
-  }, [boot, cover, app])
+  }, [app])
 
   useGSAP(
     () => {
       const bits = '.nav, .intro, .tweet, .logos, .work, .experience, .build, .life, .foot'
-      if (boot) {
-        gsap.set(bits, { opacity: 0, y: 18 })
-        return
-      }
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gsap.set(bits, { opacity: 1, y: 0 })
         return
@@ -123,7 +95,7 @@ export default function App() {
       gsap.to('.tweet', { y: 0, opacity: 1, duration: 0.7, delay: 0.34, ease: 'expo.out' })
       gsap.to('.foot', { y: 0, opacity: 1, duration: 0.65, delay: 0.37, ease: 'expo.out' })
     },
-    { scope: root, dependencies: [boot] },
+    { scope: root, dependencies: [] },
   )
 
   function onTab(id) {
@@ -151,7 +123,6 @@ export default function App() {
 
   return (
     <div className="shell" ref={root}>
-      {cover ? <Loader key="loader" onReveal={endBoot} onDone={endCover} /> : null}
       <div className="frame">
         <Nav
           tab={tab}
@@ -159,12 +130,12 @@ export default function App() {
           theme={theme}
           onTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
         />
-        <Intro ready={!boot} profile={portfolio.profile} />
+        <Intro profile={portfolio.profile} />
         <Logos items={portfolio.logos} />
-        <WorkList onOpen={setApp} projects={portfolio.projects} mode={mode} />
-        <Experience experience={portfolio.experience} mode={mode} />
+        <WorkList onOpen={setApp} projects={portfolio.projects} />
+        <Experience experience={portfolio.experience} />
         <Build content={portfolio.build} />
-        <Life ready={!boot} />
+        <Life />
         <Tweet profile={portfolio.profile} quote={portfolio.quote} />
         <FooterCard profile={portfolio.profile} />
       </div>
