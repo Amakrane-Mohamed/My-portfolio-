@@ -5,6 +5,7 @@ import { gsap } from '../lib/gsap'
 const SHOTS = [
   { src: '/life/water.jpg', alt: 'Waterfront architecture', pos: 'center 38%', className: 'life-hero' },
   { src: '/life/studio.jpg', alt: 'Night desk with code open', pos: 'center 32%' },
+  { src: '/life/cafe-coding.jpg', alt: 'Coffee beside a laptop while building a mobile app', pos: 'center 40%' },
 ]
 
 export default function Life({ ready = true }) {
