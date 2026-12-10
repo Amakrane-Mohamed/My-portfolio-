@@ -6,6 +6,7 @@ export const PROFILE = {
   phoneLabel: '+212 7 09 31 98 93',
   location: 'Morocco 🇲🇦',
   resume: '/resume.pdf',
+  resumeFr: '/resume-fr.pdf',
   bio: "I'm Mohamed Amakrane, a Moroccan 🇲🇦 developer building iOS apps, software products, and agentic AI solutions. I love forests 🌲, quiet moments 🦋, and the USA 🇺🇸, which inspires the feeling I want my work to carry.",
   links: [
     { id: 'resume', label: 'Résumé', href: '/resume.pdf', icon: 'resume', download: 'Mohamed_Amakrane_Resume.pdf' },

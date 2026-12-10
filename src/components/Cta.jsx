@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 
 const spring = { type: 'spring', bounce: 0, duration: 0.4 }
 
-export default function Cta({ open, onContact, profile }) {
+export default function Cta({ open, onContact, onResume }) {
   const reduced =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -20,13 +20,9 @@ export default function Cta({ open, onContact, profile }) {
           <div className="cta-bar" role="region" aria-label="Hello">
             <p className="cta-copy">Hello</p>
             <div className="cta-actions">
-              <a
-                className="cta-secondary"
-                href={profile.resume}
-                download="Mohamed_Amakrane_Resume.pdf"
-              >
+              <button type="button" className="cta-secondary" onClick={onResume}>
                 Résumé
-              </a>
+              </button>
               <button type="button" className="cta-primary" onClick={onContact}>
                 Email
               </button>

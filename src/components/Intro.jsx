@@ -28,7 +28,7 @@ const ICONS = {
   ),
 }
 
-export default function Intro({ ready = true, profile }) {
+export default function Intro({ ready = true, profile, onResume }) {
   const ref = useRef(null)
 
   useGSAP(
@@ -71,6 +71,10 @@ export default function Intro({ ready = true, profile }) {
               key={item.id}
               className="pill"
               href={item.href}
+              onClick={item.id === 'resume' ? (event) => {
+                event.preventDefault()
+                onResume?.()
+              } : undefined}
               {...(item.download
                 ? { download: item.download }
                 : { target: '_blank', rel: 'noopener noreferrer' })}

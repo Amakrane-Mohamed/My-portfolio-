@@ -11,6 +11,7 @@ import Experience from './components/Experience'
 import WorkList from './components/WorkList'
 import FooterCard from './components/FooterCard'
 import ProjectDetail from './components/ProjectDetail'
+import ResumePreview from './components/ResumePreview'
 import { gsap } from './lib/gsap'
 import { applyTheme, readTheme } from './lib/theme'
 import { MOBILE_PORTFOLIO } from './data'
@@ -20,6 +21,7 @@ const SECTIONS = ['info', 'work', 'experience', 'life', 'contact']
 export default function App() {
   const [tab, setTab] = useState('info')
   const [app, setApp] = useState(null)
+  const [resumeOpen, setResumeOpen] = useState(false)
   const [theme, setTheme] = useState(() => readTheme())
   const [dock, setDock] = useState(false)
   const root = useRef(null)
@@ -130,7 +132,7 @@ export default function App() {
           theme={theme}
           onTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
         />
-        <Intro profile={portfolio.profile} />
+        <Intro profile={portfolio.profile} onResume={() => setResumeOpen(true)} />
         <Logos items={portfolio.logos} />
         <WorkList onOpen={setApp} projects={portfolio.projects} />
         <Experience experience={portfolio.experience} />
@@ -139,8 +141,17 @@ export default function App() {
         <Tweet profile={portfolio.profile} quote={portfolio.quote} />
         <FooterCard profile={portfolio.profile} />
       </div>
-      <Cta open={dock} onContact={() => onTab('contact')} profile={portfolio.profile} />
+      <Cta
+        open={dock}
+        onContact={() => onTab('contact')}
+        onResume={() => setResumeOpen(true)}
+      />
       <ProjectDetail app={app} onClose={() => setApp(null)} />
+      <ResumePreview
+        open={resumeOpen}
+        onClose={() => setResumeOpen(false)}
+        profile={portfolio.profile}
+      />
     </div>
   )
 }
